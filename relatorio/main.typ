@@ -9,9 +9,10 @@
   instituicao: "Escola Politécnica da Universidade de São Paulo",
   disciplina: "PSI3572 — Computação Visual",
   autores: (
-    (nome: "[Nome do Integrante 1]", nusp: "NUSP: 00000000"),
+    (nome: "Jake Werner", nusp: "NUSP: 18404470"),
     (nome: "[Nome do Integrante 2]", nusp: "NUSP: 00000000"),
     (nome: "[Nome do Integrante 3]", nusp: "NUSP: 00000000"),
+    (nome: "[Nome do Integrante 4]", nusp: "NUSP: 00000000"),
   ),
   professor: "[Nome do(a) Docente]",
   local: "São Paulo",

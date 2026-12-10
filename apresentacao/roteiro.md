@@ -1,60 +1,60 @@
 # Roteiro de Apresentação — Engine de Raymarching em Tempo Real
 
-**Duração total estimada:** 9 a 11 minutos (~2 a 3 minutos por integrante)  
+**Duração total estimada:** 9 a 10 minutos (~2 a 3 minutos por integrante, 15 slides)  
 **Público-alvo:** Geral / não necessariamente técnico — foco em analogias visuais e clareza.
 
 ---
 
-## Parte 1 — [Integrante 1]: A Ideia Geral (~2,5 min)
-**Slides 1, 2, 3, 4 e 5**
+## Parte 1 — Jake Werner: A Ideia Geral (~2 min 15s)
+**Slides 1, 2, 3 e 4** *(ver também `parte1_stichpunkte.md` para versão em tópicos curtos)*
 
-- **Slide 1 (Capa) & Slide 2 (Roteiro) — ~30s:**
-  - *"Olá a todos! Nós desenvolvemos uma engine gráfica 3D em tempo real baseada em uma técnica chamada **raymarching**. Nossa apresentação está dividida em quatro partes: eu vou explicar a ideia geral, o(a) [Integrante 2] vai mostrar como o algoritmo encontra os objetos, o(a) [Integrante 3] vai falar sobre fusão orgânica e iluminação, e o(a) [Integrante 4] vai apresentar animações, desempenho e uma demonstração ao vivo."*
-- **Slide 3 (Triângulos vs. Função de Distância) — ~45s:**
-  - *"Normalmente, jogos e animações 3D desenham objetos juntando milhares de triângulos — como na esfera da esquerda. Se você chega muito perto, começa a ver as quinas retas. No nosso projeto, fizemos diferente: em vez de guardar triângulos, descrevemos cada forma com uma única regra de distância. Uma esfera vira simplesmente 'distância até o centro menos o raio'. Assim, a curva é perfeitamente lisa em qualquer zoom."*
-- **Slide 4 (Analogia do Raymarching) — ~45s:**
-  - *"Para entender como desenhamos isso, imagine caminhar em uma sala completamente escura, mas com um sensor mágico que só diz uma coisa: qual é a distância até o objeto mais próximo de você. Se ele diz '3 metros', você sabe que pode dar um passo de 3 metros com total segurança, sem bater em nada. Você repete isso até a distância ficar quase zero — pronto, você encostou no objeto!"*
-- **Slide 5 (Visão Geral da Engine) — ~30s:**
-  - *"A nossa engine divide o trabalho em dois: a CPU cuida da janela, do mouse e das animações, e a placa de vídeo (GPU) faz essa caminhada ao mesmo tempo para todos os pixels da tela. Agora o(a) [Integrante 2] vai mostrar como cada pixel lança o seu raio."*
+- **Slide 1 (Capa) — ~20s:**
+  - *"Olá a todos! Hoje vamos mostrar uma engine 3D em tempo real usando **raymarching**. Nossa apresentação tem quatro partes: eu começo com a ideia geral e arquitetura; o(a) [Integrante 2] explica SDFs e Sphere Tracing; o(a) [Integrante 3] fala sobre fusão suave e iluminação; e o(a) [Integrante 4] fecha com animação, desempenho e uma demonstração ao vivo."*
+- **Slide 2 (Triângulos vs. Função de Distância) — ~40s:**
+  - *"Normalmente, jogos e programas 3D representam objetos com malhas de triângulos — muitos dados de vértices e faces. Isso funciona muito bem, mas torna difícil fundir ou recortar formas dinamicamente. No nosso projeto, descrevemos cada objeto com uma única regra matemática de distância — para a esfera, é só 'distância até o centro menos o raio'. Assim temos matemática simples, formas muito fáceis de combinar e um algoritmo ideal para rodar em paralelo na GPU."*
+- **Slide 3 (Analogia do Raymarching) — ~40s:**
+  - *"Para entender como desenhamos isso, imagine andar em uma sala escura com um sensor mágico que só responde uma pergunta: 'qual é a distância até o objeto mais próximo?'. Se ele diz '3 metros', podemos dar um passo seguro de 3 metros sem bater em nada. Repetimos até a distância ficar quase zero — pronto, encostamos na superfície! A GPU faz isso para todos os pixels ao mesmo tempo, dezenas de vezes por segundo."*
+- **Slide 4 (Por Dentro da Engine) — ~30s:**
+  - *"Na prática, dividimos o trabalho em dois: a CPU cuida da janela, do mouse, do editor e das animações; e a GPU desenha apenas 1 triângulo na tela inteira para rodar o raymarching em paralelo em cada pixel. Agora o(a) [Integrante 2] explica como cada pixel lança o seu raio."*
 
 ---
 
 ## Parte 2 — [Integrante 2]: SDFs e Sphere Tracing (~2,5 min)
-**Slides 6, 7 e 8**
+**Slides 5, 6 e 7**
 
-- **Slide 6 (Da Tela para o Mundo 3D) — ~45s:**
-  - *"Obrigado(a), [Integrante 1]! Como a placa de vídeo sabe para onde olhar? Imagine que a câmera é o nosso olho, e a tela do computador é uma janelinha logo à frente. Para cada pontinho (pixel) dessa tela, traçamos uma linha reta que sai do olho, passa pelo pixel e entra no mundo 3D. É esse raio que vai procurar os objetos."*
-- **Slide 7 (O Mapa de Distâncias — SDF) — ~50s:**
-  - *"Para guiar esse raio, usamos o que chamamos de Mapa de Distâncias com Sinal, ou SDF. Para qualquer ponto do espaço, ele devolve um único número: se for positivo, estamos fora do objeto; se for exatamente zero, estamos na superfície; e se for negativo, estamos dentro dele. Olhem na figura da direita: até para arredondar os cantos de uma caixa, basta afastar um pouquinho esse mapa de distância!"*
-- **Slide 8 (Passo a Passo: Sphere Tracing) — ~55s:**
-  - *"Aqui vemos o algoritmo funcionando passo a passo — o chamado **sphere tracing**. Em cada parada do raio, desenhamos essa esfera tracejada com o tamanho da distância segura. No espaço vazio, o raio dá saltos gigantes; quando chega perto da superfície, os passos diminuem automaticamente até encostar nela, sem nunca atravessar o objeto. Se o raio vai longe demais sem tocar nada, pintamos aquele pixel com a cor do céu. Passo agora para o(a) [Integrante 3], que vai mostrar como esculpimos e iluminamos a cena."*
+- **Slide 5 (Da Tela para o Mundo 3D) — ~45s:**
+  - *"Obrigado(a), Jake! Como a GPU sabe para onde olhar? Imagine que a câmera é o nosso olho e a tela é uma janelinha logo à frente. Para cada pixel, traçamos uma linha reta que sai da câmera, passa pelo pixel e entra no mundo 3D: `p(t) = ro + t · rd`."*
+- **Slide 6 (O Mapa de Distâncias — SDF) — ~50s:**
+  - *"Para guiar esse raio, usamos uma Função de Distância com Sinal (SDF). Para qualquer ponto do espaço, ela devolve um número: positivo significa fora do objeto; zero é exatamente a superfície; e negativo significa dentro dele. Na direita, vemos como até arredondar os cantos de uma caixa vira uma conta mínima."*
+- **Slide 7 (Passo a Passo: Sphere Tracing) — ~55s:**
+  - *"Aqui vemos o **sphere tracing** passo a passo. Em cada parada, o círculo tracejado é uma zona garantidamente vazia. No espaço aberto o raio dá saltos grandes; perto da superfície os passos diminuem até encostar sem nunca atravessar o objeto. Se vai longe demais sem tocar nada, pintamos o céu. Passo agora para o(a) [Integrante 3]."*
 
 ---
 
 ## Parte 3 — [Integrante 3]: Esculpindo, Fundindo e Iluminando (~2,5 min)
-**Slides 9, 10 e 11**
+**Slides 8, 9 e 10**
 
-- **Slide 9 (Formas Simples + CSG) — ~45s:**
-  - *"Valeu, [Integrante 2]! Com esse mapa de distâncias, implementamos 8 formas básicas — como esfera, caixa, toro, cilindro e cone. O mais legal é que podemos combiná-las como se fossem massinha de modelar: juntar duas formas, furar uma com a outra ou ficar só com a parte em comum — tudo com contas simples e editável ao vivo na nossa interface."*
-- **Slide 10 (Fusão Orgânica: Smooth Minimum) — ~50s:**
-  - *"Mas o efeito mais marcante do raymarching aparece quando suavizamos essa união. Na figura de cima, duas esferas se encontram com uma quina dura. Com um único controle de suavidade — o **smooth minimum** — surge uma ponte orgânica entre elas, como duas gotas de líquido se juntando! E nós também misturamos as cores suavemente nessa ponte, evitando qualquer corte brusco."*
-- **Slide 11 (Luz, Sombras Suaves e Profundidade) — ~55s:**
-  - *"Por fim, o mesmo mapa de distâncias nos ajuda a iluminar a cena de forma convincente. Primeiro, descobrimos para onde a superfície está virada para calcular a luz do Sol e o brilho especular. Depois, lançamos um segundo raio em direção ao Sol: se ele passa raspando em outro objeto, gera uma sombra com borda macia (penumbra). E com apenas 5 checagens curtinhas perto da superfície, escurecemos cantos e regiões de contato com o chão — a chamada oclusão ambiente. Agora o(a) [Integrante 4] vai mostrar tudo isso em movimento e ao vivo!"*
+- **Slide 8 (Formas Simples + CSG) — ~45s:**
+  - *"Valeu, [Integrante 2]! Implementamos 8 formas básicas — esfera, caixa, toro, cápsula, cilindro, cone e octaedro. Com SDFs, combinamos tudo como massinha: juntar é apenas `min`, furar é inverter o sinal e interseção é `max` — tudo editável ao vivo."*
+- **Slide 9 (Fusão Orgânica: Smooth Minimum) — ~50s:**
+  - *"O efeito mais marcante aparece quando suavizamos a união. Em cima, duas esferas se encontram com uma quina rígida. Com o **smooth minimum** e um único parâmetro `k`, surge uma ponte orgânica como gotas de líquido — e misturamos as cores suavemente nessa transição."*
+- **Slide 10 (Luz, Sombras Suaves e Profundidade) — ~55s:**
+  - *"A mesma SDF também calcula a iluminação: primeiro estimamos a normal da superfície para Lambert e brilho especular (Blinn-Phong). Depois, um raio até a luz mede quão perto passou de obstáculos para gerar penumbras suaves. Por fim, 5 checagens curtas ao longo da normal escurecem cantos e contatos com o chão (oclusão ambiente). Agora o(a) [Integrante 4] mostra tudo em movimento e ao vivo!"*
 
 ---
 
 ## Parte 4 — [Integrante 4]: Movimento, Desempenho e Demonstração (~3 min)
-**Slides 12, 13, 14, (15 backup) e 16**
+**Slides 11, 12, 13, (14 backup) e 15**
 
-- **Slide 12 (Animações) — ~35s:**
-  - *"Obrigado(a), [Integrante 3]! Para dar vida à cena, adicionamos quatro movimentos automáticos que a CPU calcula a cada quadro: órbita, oscilação, quique parabólico e giro contínuo. Quando objetos em movimento se aproximam, a ponte líquida do smooth minimum aparece e se desfaz sozinha — criando animações super fluidas."*
-- **Slide 13 (Desempenho — 2,1× Mais Rápido) — ~40s:**
-  - *"Só que calcular tudo isso para cada pixel custa processamento. No começo, nossa cena completa rodava a 27 quadros por segundo. Para acelerar sem perder nenhuma qualidade visual, colocamos uma 'esfera protetora' invisível em volta de cada objeto: se o raio está longe dela, nem fazemos a conta detalhada daquela forma. Só com esse truque, a velocidade mais que dobrou — foi para 58 FPS! E ainda temos um controle de resolução que chega a quase 100 FPS."*
-- **Slide 14 (Demonstração ao Vivo) — ~1 min 15s:**
-  - *(Alternar para a janela do `./build/raymarcher` — ou usar o Slide 15 como backup)*:
-    1. Mostrar o **Preset Galeria** girando a câmera e destacando sombras suaves e contato no chão.
-    2. Trocar para o **Preset Fusão** e mexer no controle `k` para mostrar a fusão/recorte ao vivo.
-    3. Trocar para o **Preset Dança** para mostrar as gotas se fundindo e separando em movimento.
-    4. Ativar rapidamente o modo **Heatmap de Passos** (mostrando as bordas "mais quentes") e **Normais**.
-- **Slide 16 (Conclusão) — ~25s:**
-  - *"Em resumo, vimos como ideias matemáticas simples substituem milhares de triângulos, ganham vida em tempo real na placa de vídeo e ficam ainda mais rápidas com otimizações intuitivas. Muito obrigado pela atenção! Ficamos à disposição para perguntas."*
+- **Slide 11 (Animações) — ~35s:**
+  - *"Obrigado(a), [Integrante 3]! Adicionamos quatro movimentos na CPU: órbita, oscilação, quique parabólico e giro. Quando objetos animados se aproximam, a ponte líquida do smooth min aparece e se desfaz sozinha."*
+- **Slide 12 (Desempenho — 2,1× Mais Rápido) — ~40s:**
+  - *"No início, a cena completa rodava a 27,6 FPS. Colocando uma esfera envolvente barata ao redor de cada objeto, pulamos o cálculo detalhado sempre que o raio está longe — dobrando a velocidade para 58,3 FPS (2,1×) sem perda visual! E o controle de resolução chega a quase 100 FPS."*
+- **Slide 13 (Demonstração ao Vivo) — ~1 min 15s:**
+  - *(Executar `./build/raymarcher` — ou usar o Slide 14 como backup)*:
+    1. **Preset Galeria:** girar a câmera, mostrar as 8 formas, sombras suaves e AO.
+    2. **Preset Fusão:** ajustar `k` ao vivo.
+    3. **Preset Dança:** pontes líquidas dinâmicas.
+    4. **Depuração:** alternar para **Heatmap** e **Normais**.
+- **Slide 15 (Conclusão) — ~25s:**
+  - *"Vimos como regras matemáticas simples, paralelismo na GPU e otimizações práticas tornam o raymarching viável e expressivo em tempo real. Obrigado pela atenção! Alguma pergunta?"*
