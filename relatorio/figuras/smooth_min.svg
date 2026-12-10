@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" width="760" height="305">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="304" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <defs>
+    <linearGradient id="blendGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="35%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="65%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+
+  <text x="380" y="26" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1B365D">União Rígida (min) vs. União Suave (Smooth Minimum — smin)</text>
+
+  <!-- Left panel: 1D Graph -->
+  <rect x="20" y="42" width="355" height="246" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="197" y="62" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1B365D">Perfil 1D em função de x = a − b</text>
+
+  <!-- Transition band [-k, k] -->
+  <rect x="115.8" y="76" width="158.4" height="184" fill="#CCFBF1" opacity="0.55"/>
+  <line x1="115.8" y1="76" x2="115.8" y2="260" stroke="#0F766E" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="274.2" y1="76" x2="274.2" y2="260" stroke="#0F766E" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="115.8" y="274" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.8" font-weight="600" fill="#0F766E">−k</text>
+  <text x="274.2" y="274" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.8" font-weight="600" fill="#0F766E">+k</text>
+  <text x="195" y="89" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" fill="#0F766E">Região de transição (|a − b| &lt; k)</text>
+
+  <!-- Axes -->
+  <line x1="42" y1="130" x2="352" y2="130" stroke="#64748B" stroke-width="1.1" marker-end="url(#arrow-muted)"/>
+  <line x1="195" y1="262" x2="195" y2="96" stroke="#64748B" stroke-width="1.1" marker-end="url(#arrow-muted)"/>
+  <text x="355" y="134" font-family="Inter, Liberation Sans, sans-serif" font-size="9" fill="#64748B">x</text>
+
+  <!-- Curves -->
+  <polyline points="51.0,254.0 195.0,130.0 339.0,130.0" fill="none" stroke="#1B365D" stroke-width="2" stroke-dasharray="6,4"/>
+  <polyline points="51.0,254.0 54.6,250.9 58.2,247.8 61.8,244.7 65.4,241.6 69.0,238.5 72.6,235.4 76.2,232.3 79.8,229.2 83.4,226.1 87.0,223.0 90.6,219.9 94.2,216.8 97.8,213.7 101.4,210.6 105.0,207.5 108.6,204.4 112.2,201.3 115.8,198.2 119.4,195.1 123.0,192.1 126.6,189.2 130.2,186.4 133.8,183.6 137.4,180.9 141.0,178.2 144.6,175.7 148.2,173.2 151.8,170.7 155.4,168.4 159.0,166.1 162.6,163.9 166.2,161.7 169.8,159.6 173.4,157.6 177.0,155.7 180.6,153.8 184.2,152.0 187.8,150.3 191.4,148.6 195.0,147.1 198.6,145.5 202.2,144.1 205.8,142.7 209.4,141.4 213.0,140.2 216.6,139.0 220.2,137.9 223.8,136.9 227.4,136.0 231.0,135.1 234.6,134.3 238.2,133.5 241.8,132.9 245.4,132.3 249.0,131.7 252.6,131.3 256.2,130.9 259.8,130.6 263.4,130.3 267.0,130.1 270.6,130.0 274.2,130.0 277.8,130.0 281.4,130.0 285.0,130.0 288.6,130.0 292.2,130.0 295.8,130.0 299.4,130.0 303.0,130.0 306.6,130.0 310.2,130.0 313.8,130.0 317.4,130.0 321.0,130.0 324.6,130.0 328.2,130.0 331.8,130.0 335.4,130.0 339.0,130.0" fill="none" stroke="#E11D48" stroke-width="2.8"/>
+
+  <!-- Dip annotation k/4 -->
+  <line x1="195" y1="130" x2="195.0" y2="147.1" stroke="#E11D48" stroke-width="1.4"/>
+  <circle cx="195.0" cy="147.1" r="3.8" fill="#E11D48"/>
+  <text x="205.0" y="161.1" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="700" fill="#E11D48">afundamento k/4</text>
+
+  <!-- Legend (bottom-right empty area) -->
+  <rect x="206" y="206" width="158" height="44" rx="4" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="0.8"/>
+  <line x1="214" y1="221" x2="236" y2="221" stroke="#1B365D" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="242" y="224" font-family="Inter, Liberation Sans, sans-serif" font-size="8.4" fill="#1B365D">min(x, 0) — quina viva</text>
+  <line x1="214" y1="238" x2="236" y2="238" stroke="#E11D48" stroke-width="2.5"/>
+  <text x="242" y="241" font-family="Inter, Liberation Sans, sans-serif" font-size="8.4" fill="#E11D48">smin(x, 0, k) — curva C¹</text>
+
+  <!-- Right panel: 2D Shapes -->
+  <rect x="392" y="42" width="348" height="246" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="566" y="62" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1B365D">Efeito Geométrico e Mistura de Cor</text>
+
+  <!-- Top: k = 0 (sharp union) -->
+  <text x="412" y="92" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">k = 0 (min comum)</text>
+  <text x="412" y="106" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" fill="#64748B">Aresta viva e corte</text>
+  <text x="412" y="118" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" fill="#64748B">brusco de cor</text>
+
+  <circle cx="578" cy="112" r="34" fill="#3B82F6" stroke="#1B365D" stroke-width="1.6"/>
+  <circle cx="634" cy="112" r="34" fill="#F43F5E" stroke="#1B365D" stroke-width="1.6"/>
+  <!-- Highlight sharp crease -->
+  <circle cx="606" cy="92" r="3.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1"/>
+  <line x1="606" y1="88" x2="640" y2="74" stroke="#D97706" stroke-width="1.2"/>
+  <text x="644" y="77" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" font-weight="700" fill="#D97706">quina viva</text>
+
+  <line x1="412" y1="164" x2="720" y2="164" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Bottom: k > 0 (smooth union) -->
+  <text x="412" y="196" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#0F766E">k &gt; 0 (smin + sminBlend)</text>
+  <text x="412" y="210" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" fill="#64748B">Ponte orgânica suave</text>
+  <text x="412" y="222" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" fill="#64748B">e gradiente contínuo</text>
+  <text x="412" y="234" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" fill="#64748B">de cor na fusão</text>
+
+  <!-- Smooth peanut-like metaball shape -->
+  <path d="M 578,186
+           A 34,34 0 1,0 578,254
+           C 596,254 598,243 606,243
+           C 614,243 616,254 634,254
+           A 34,34 0 1,0 634,186
+           C 616,186 614,197 606,197
+           C 598,197 596,186 578,186 Z"
+        fill="url(#blendGrad)" stroke="#1B365D" stroke-width="1.8"/>
+
+  <line x1="606" y1="196" x2="606" y2="175" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="606" y="172" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" font-weight="700" fill="#0F766E">transição suave (C¹)</text>
+
+</svg>

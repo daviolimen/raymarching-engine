@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="309" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="380" y="26" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1B365D">Funções de Distância com Sinal (SDF) e Curvas de Nível (Isolinhas)</text>
+
+  <!-- Left panel: Sphere -->
+  <defs>
+    <clipPath id="clipLeftSdf"><rect x="21" y="70" width="348" height="221" rx="6"/></clipPath>
+  </defs>
+  <rect x="20" y="42" width="350" height="250" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="195" y="62" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10.8" font-weight="700" fill="#1B365D">Esfera: f(p) = ‖p‖ − r</text>
+  <g clip-path="url(#clipLeftSdf)">
+  <circle cx="200" cy="165" r="84" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.75"/>
+  <circle cx="200" cy="165" r="106" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.61"/>
+  <circle cx="200" cy="165" r="128" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.47"/>
+  <circle cx="200" cy="165" r="150" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.33"/>
+
+  </g>
+  <circle cx="200" cy="165" r="62" fill="#DBEAFE" stroke="#1B365D" stroke-width="2.4"/>
+  <circle cx="200" cy="165" r="44" fill="none" stroke="#93C5FD" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+  <circle cx="200" cy="165" r="26" fill="none" stroke="#93C5FD" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+
+  <!-- Radius r -->
+  <line x1="200" y1="165" x2="138" y2="165" stroke="#1B365D" stroke-width="1.4" marker-end="url(#arrow-navy)"/>
+  <circle cx="200" cy="165" r="3" fill="#1B365D"/>
+  <text x="169.0" y="159" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">r</text>
+
+  <!-- Sign labels -->
+  <text x="200" y="187" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#2563EB">f(p) &lt; 0</text>
+  <text x="200" y="199" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.2" fill="#334155">(interior)</text>
+
+  <text x="200" y="243" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="700" fill="#1B365D">f(p) = 0 (superfície)</text>
+  <text x="100" y="83" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="700" fill="#0F766E">f(p) &gt; 0 (exterior)</text>
+
+  <!-- Point p and distance d -->
+  <line x1="252.6" y1="132.1" x2="308.6" y2="97.2" stroke="#D97706" stroke-width="2"/>
+  <circle cx="308.6" cy="97.2" r="4.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="315.6" y="100.2" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#D97706">p</text>
+  <text x="292.6" y="124.7" font-family="Inter, Liberation Sans, sans-serif" font-size="8.8" font-weight="700" fill="#D97706">d = f(p)</text>
+
+  <!-- Gradient normal arrow at bottom-right of circle -->
+  <line x1="243.8" y1="208.8" x2="267.9" y2="232.9" stroke="#E11D48" stroke-width="2" marker-end="url(#arrow-coral)"/>
+  <text x="277.5" y="242.5" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="700" fill="#E11D48">n = ∇f</text>
+
+  <!-- Right panel: Box -->
+  <rect x="390" y="42" width="350" height="250" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="565" y="62" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10.8" font-weight="700" fill="#1B365D">Caixa: isolinhas arredondam nos cantos</text>
+  <rect x="471" y="107" width="148" height="116" rx="18" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.75"/>
+  <rect x="453" y="89" width="184" height="152" rx="36" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.61"/>
+  <rect x="435" y="71" width="220" height="188" rx="54" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.47"/>
+  <rect x="417" y="53" width="256" height="224" rx="72" fill="none" stroke="#0F766E" stroke-width="1.1" stroke-dasharray="4,3" opacity="0.33"/>
+
+  <rect x="489" y="125" width="112" height="80" fill="#DBEAFE" stroke="#1B365D" stroke-width="2.4"/>
+  <rect x="504" y="140" width="82" height="50" rx="0" fill="none" stroke="#93C5FD" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <text x="545" y="162" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#2563EB">f(p) &lt; 0</text>
+  <text x="545" y="176" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.2" fill="#334155">(interior da caixa)</text>
+
+  <!-- Note about rounded box -->
+  <rect x="415" y="250" width="300" height="32" rx="5" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.9"/>
+  <text x="565" y="264" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.6" font-weight="600" fill="#0F766E">Dica geométrica: subtrair um raio r da SDF da caixa</text>
+  <text x="565" y="276" text-anchor="middle" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="8.2" fill="#1B365D">sdRoundBox(p, b, r) = sdBox(p, b − r) − r</text>
+
+</svg>

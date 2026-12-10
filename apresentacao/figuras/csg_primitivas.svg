@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" width="780" height="310">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="309" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <defs>
+    <clipPath id="clipSquare">
+      <rect x="615" y="198" width="44" height="44" rx="4"/>
+    </clipPath>
+    <mask id="maskSubtract">
+      <rect x="0" y="0" width="780" height="310" fill="white"/>
+      <rect x="385" y="198" width="44" height="44" rx="4" fill="black"/>
+    </mask>
+  </defs>
+
+  <text x="390" y="27" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="12.5" font-weight="700" fill="#1B365D">1. Oito Formas Básicas (Blocos de Construção)</text>
+  <rect x="24" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <circle cx="64" cy="76" r="18" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="64" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Esfera</text>
+  <rect x="117" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="141" y="60" width="32" height="32" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="157" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Caixa</text>
+  <rect x="210" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="234" y="60" width="32" height="32" rx="8" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="250" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Caixa Arred.</text>
+  <rect x="303" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <ellipse cx="343" cy="76" rx="20" ry="12" fill="none" stroke="#1B365D" stroke-width="7"/><ellipse cx="343" cy="76" rx="20" ry="12" fill="none" stroke="#DBEAFE" stroke-width="3.5"/>
+  <text x="343" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Toro</text>
+  <rect x="396" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="426" y="58" width="20" height="36" rx="10" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="436" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Cápsula</text>
+  <rect x="489" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="516" y="62" width="26" height="28" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/><ellipse cx="529" cy="62" rx="13" ry="4.5" fill="#BFDBFE" stroke="#1B365D" stroke-width="1.6"/><ellipse cx="529" cy="90" rx="13" ry="4.5" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.6"/>
+  <text x="529" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Cilindro</text>
+  <rect x="582" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <polygon points="607,92 637,92 628,60 616,60" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="622" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Cone</text>
+  <rect x="675" y="42" width="80" height="82" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <polygon points="715,57 732,76 715,95 698,76" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/><line x1="698" y1="76" x2="732" y2="76" stroke="#1B365D" stroke-width="1" stroke-dasharray="2,2"/>
+  <text x="715" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="600" fill="#1B365D">Octaedro</text>
+
+
+  <text x="390" y="152" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="12.5" font-weight="700" fill="#0F766E">2. Combinando Formas como Massinha (Operações CSG)</text>
+
+  <!-- Union -->
+  <rect x="24" y="164" width="232" height="128" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="140" y="184" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#1B365D">União (Juntar)</text>
+  <circle cx="122" cy="224" r="26" fill="#2563EB" opacity="0.88"/>
+  <rect x="130" y="198" width="44" height="44" rx="4" fill="#2563EB" opacity="0.88"/>
+  <text x="140" y="274" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" fill="#334155">Soma dois objetos em um só</text>
+
+  <!-- Subtract -->
+  <rect x="274" y="164" width="232" height="128" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="390" y="184" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#E11D48">Subtração (Esculpir / Furar)</text>
+  <circle cx="377" cy="224" r="26" fill="#0F766E" mask="url(#maskSubtract)"/>
+  <rect x="385" y="198" width="44" height="44" rx="4" fill="none" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="390" y="274" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" fill="#334155">Cava a forma B dentro de A</text>
+
+  <!-- Intersect -->
+  <rect x="524" y="164" width="232" height="128" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="640" y="184" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#D97706">Interseção (Só o Comum)</text>
+  <circle cx="607" cy="224" r="26" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <rect x="615" y="198" width="44" height="44" rx="4" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <circle cx="607" cy="224" r="26" fill="#D97706" clip-path="url(#clipSquare)"/>
+  <text x="640" y="274" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" fill="#334155">Mantém apenas a sobreposição</text>
+
+</svg>
