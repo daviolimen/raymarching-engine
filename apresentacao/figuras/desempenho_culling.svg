@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" height="290">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="289" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <!-- Left panel: Bounding Sphere Culling intuition -->
+  <rect x="20" y="18" width="350" height="254" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="195" y="44" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="12" font-weight="700" fill="#1B365D">O Truque da "Esfera Protetora" (Culling)</text>
+
+  <!-- Complex object (torus-like) inside protective sphere -->
+  <circle cx="240" cy="140" r="64" fill="#CCFBF1" fill-opacity="0.45" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <ellipse cx="240" cy="140" rx="34" ry="20" fill="none" stroke="#1B365D" stroke-width="11"/>
+  <ellipse cx="240" cy="140" rx="34" ry="20" fill="none" stroke="#60A5FA" stroke-width="5"/>
+  <text x="240" y="218" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="600" fill="#0F766E">Esfera envolvente barata</text>
+
+  <!-- Point p far away -->
+  <circle cx="72" cy="168" r="6" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="72" y="188" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10" font-weight="700" fill="#D97706">Ponto p</text>
+  <line x1="78" y1="166" x2="174" y2="148" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr-amber)"/>
+  <text x="116" y="144" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#D97706">Longe demais!</text>
+
+  <rect x="36" y="230" width="318" height="30" rx="5" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.9"/>
+  <text x="195" y="249" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="600" fill="#1B365D">Se está longe da esfera, pula o cálculo pesado do objeto!</text>
+
+  <!-- Right panel: FPS Bar Chart -->
+  <rect x="390" y="18" width="370" height="254" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="575" y="44" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Ganho Real de Velocidade (Preset Galeria)</text>
+  <text x="575" y="60" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#64748B">Quadros por segundo (FPS) — quanto maior, mais fluido</text>
+
+  <!-- Bar 1: Baseline 27.6 FPS -->
+  <text x="412" y="96" font-family="Inter, Liberation Sans, sans-serif" font-size="10" font-weight="600" fill="#334155">Sem otimização (referência)</text>
+  <rect x="412" y="104" width="84" height="24" rx="4" fill="#94A3B8"/>
+  <text x="504" y="120" font-family="Inter, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#334155">27,6 FPS</text>
+
+  <!-- Bar 2: With Culling 58.3 FPS -->
+  <text x="412" y="154" font-family="Inter, Liberation Sans, sans-serif" font-size="10" font-weight="700" fill="#0F766E">Com Culling por Esfera (mesma imagem!)</text>
+  <rect x="412" y="162" width="178" height="24" rx="4" fill="#0F766E"/>
+  <text x="598" y="178" font-family="Inter, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#0F766E">58,3 FPS  (2,1×)</text>
+
+  <!-- Bar 3: Resolution scale 0.5x 98.8 FPS -->
+  <text x="412" y="212" font-family="Inter, Liberation Sans, sans-serif" font-size="10" font-weight="600" fill="#2563EB">Escala de resolução 0,5× (¼ dos pixels)</text>
+  <rect x="412" y="220" width="248" height="24" rx="4" fill="#2563EB"/>
+  <text x="668" y="236" font-family="Inter, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#2563EB">98,8 FPS</text>
+
+</svg>

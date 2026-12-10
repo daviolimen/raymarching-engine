@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" width="760" height="305">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="304" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="380" y="26" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1B365D">Iluminação Local (Lambert + Blinn-Phong), Sombra Suave e Oclusão Ambiente</text>
+
+  <!-- Left panel: Vectors -->
+  <rect x="20" y="42" width="350" height="246" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="195" y="62" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1B365D">Reflexão Difusa e Especular no Ponto p</text>
+
+  <!-- Curved surface -->
+  <path d="M 48,244 Q 195,188 342,244 L 342,272 L 48,272 Z" fill="#DBEAFE" opacity="0.55"/>
+  <path d="M 48,244 Q 195,188 342,244" fill="none" stroke="#1B365D" stroke-width="2.4"/>
+
+  <!-- Normal n -->
+  <line x1="195" y1="216" x2="195" y2="104" stroke="#1B365D" stroke-width="2.2" marker-end="url(#arrow-navy)"/>
+  <text x="189" y="98" text-anchor="end" font-family="Inter, Liberation Sans, sans-serif" font-size="9.8" font-weight="700" fill="#1B365D">n (normal)</text>
+
+  <!-- Light direction l -->
+  <line x1="195" y1="216" x2="290" y2="120" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrow-amber)"/>
+  <circle cx="306" cy="104" r="11" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>
+  <text x="306" y="86" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="700" fill="#D97706">Luz (l)</text>
+
+  <!-- View direction v = -rd -->
+  <line x1="195" y1="216" x2="98" y2="130" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="92" y="114" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#2563EB">v = −rd</text>
+  <text x="92" y="126" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.2" fill="#64748B">(câmera)</text>
+
+  <!-- Halfway vector h -->
+  <line x1="195" y1="216" x2="224" y2="124" stroke="#E11D48" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrow-coral)"/>
+  <text x="231" y="120" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#E11D48">h</text>
+
+  <!-- Angle theta arc between n and l -->
+  <path d="M 195,172 A 44,44 0 0,1 226,184" fill="none" stroke="#D97706" stroke-width="1.4"/>
+  <text x="214" y="168" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#D97706">θ</text>
+
+  <!-- Point p -->
+  <circle cx="195" cy="216" r="4.8" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="195" y="234" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.8" font-weight="700" fill="#1B365D">p</text>
+
+  <!-- Mini legend -->
+  <text x="195" y="264" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" fill="#334155">
+    Difusa: <tspan font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" fill="#D97706">max(n·l, 0)</tspan>   |   Especular: <tspan font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" fill="#E11D48">(n·h)^s</tspan>
+  </text>
+
+  <!-- Right panel: Soft Shadows + AO -->
+  <rect x="390" y="42" width="350" height="246" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="565" y="62" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#1B365D">Sombra Suave (Penumbra) e Oclusão Ambiente</text>
+
+  <!-- Floor -->
+  <line x1="406" y1="238" x2="724" y2="238" stroke="#1B365D" stroke-width="2.2"/>
+
+  <!-- Obstacle sphere -->
+  <circle cx="582.0" cy="200.0" r="28.0" fill="#DBEAFE" stroke="#1B365D" stroke-width="1.8"/>
+  <text x="582.0" y="203.0" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.3" font-weight="600" fill="#1B365D">Obstáculo</text>
+
+  <!-- Sun -->
+  <circle cx="696.0" cy="86.0" r="11" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+  <text x="696.0" y="109.0" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.5" font-weight="700" fill="#D97706">Luz</text>
+
+  <!-- Shadow ray -->
+  <line x1="445.0" y1="238.0" x2="684.0" y2="93.3" stroke="#D97706" stroke-width="1.9" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+  <circle cx="445.0" cy="238.0" r="4.5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="445.0" y="254.0" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="700" fill="#D97706">p</text>
+
+  <!-- Distance h to obstacle -->
+  <line x1="562.1" y1="167.1" x2="567.5" y2="176.0" stroke="#E11D48" stroke-width="2"/>
+  <circle cx="562.1" cy="167.1" r="3.5" fill="#E11D48"/>
+  <text x="550.8" y="173.6" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#E11D48">h</text>
+
+  <!-- Label t along ray -->
+  <text x="488" y="198" font-family="Inter, Liberation Sans, sans-serif" font-size="8.8" font-weight="600" fill="#D97706">distância t</text>
+  <rect x="408" y="84" width="166" height="40" rx="5" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.9"/>
+  <text x="491" y="100" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.8" font-weight="700" fill="#D97706">Fator de penumbra:</text>
+  <text x="491" y="115" text-anchor="middle" font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" font-size="8.6" fill="#1B365D">sha = min(sha, k · h / t)</text>
+
+  <!-- AO Corner on far right -->
+  <rect x="680" y="178" width="42" height="60" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+  <line x1="660" y1="238" x2="660" y2="176" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+  <circle cx="660" cy="227" r="2.7" fill="#0F766E"/>
+  <circle cx="660" cy="216" r="2.7" fill="#0F766E"/>
+  <circle cx="660" cy="205" r="2.7" fill="#0F766E"/>
+  <circle cx="660" cy="194" r="2.7" fill="#0F766E"/>
+  <circle cx="660" cy="183" r="2.7" fill="#0F766E"/>
+
+  <text x="666" y="156" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.2" font-weight="700" fill="#0F766E">AO (5 amostras</text>
+  <text x="666" y="166" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8" fill="#0F766E">ao longo de n)</text>
+  <text x="662" y="254" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="8.2" fill="#334155">canto escurecido</text>
+
+  <!-- Bottom note -->
+  <text x="565" y="276" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="7.6" fill="#64748B">Menor razão h/t → penumbra mais escura; menor map(p + hᵢn) → maior oclusão.</text>
+
+</svg>

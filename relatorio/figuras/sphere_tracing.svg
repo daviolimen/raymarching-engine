@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 315" width="760" height="315">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="759" height="314" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <defs>
+    <clipPath id="clipMarch"><rect x="8" y="36" width="744" height="234" rx="6"/></clipPath>
+  </defs>
+  <text x="380" y="26" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1B365D">Algoritmo de Sphere Tracing: Avanço Seguro por Esferas Vazias</text>
+
+  <g clip-path="url(#clipMarch)">
+  <!-- Scene Objects -->
+  <circle cx="310" cy="96" r="44" fill="#DBEAFE" stroke="#1B365D" stroke-width="2"/>
+  <text x="310" y="100" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="600" fill="#1B365D">Objeto A</text>
+
+  <rect x="369" y="220" width="112" height="50" rx="10" fill="#DBEAFE" stroke="#1B365D" stroke-width="2"/>
+  <text x="425" y="249" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="600" fill="#1B365D">Objeto B</text>
+
+  <circle cx="615" cy="162" r="66" fill="#CCFBF1" stroke="#0F766E" stroke-width="2.2"/>
+  <text x="615" y="160" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10" font-weight="700" fill="#0F766E">Superfície</text>
+  <text x="615" y="174" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9" fill="#334155">f(p) = 0</text>
+
+  <!-- Safe spheres -->
+  <circle cx="75.0" cy="192.0" r="209.9" fill="#0F766E" fill-opacity="0.09" stroke="#0F766E" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <circle cx="284.0" cy="173.0" r="37.3" fill="#2563EB" fill-opacity="0.09" stroke="#2563EB" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <circle cx="321.1" cy="169.6" r="30.4" fill="#0F766E" fill-opacity="0.09" stroke="#0F766E" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <circle cx="351.4" cy="166.8" r="38.1" fill="#2563EB" fill-opacity="0.09" stroke="#2563EB" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <circle cx="389.3" cy="163.4" r="56.6" fill="#0F766E" fill-opacity="0.09" stroke="#0F766E" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <circle cx="445.7" cy="158.3" r="61.7" fill="#D97706" fill-opacity="0.09" stroke="#D97706" stroke-width="1.35" stroke-dasharray="4,3"/>
+  <circle cx="507.2" cy="152.7" r="42.3" fill="#D97706" fill-opacity="0.09" stroke="#D97706" stroke-width="1.35" stroke-dasharray="4,3"/>
+
+  <!-- Ray -->
+  <line x1="75.0" y1="192.0" x2="549.2" y2="148.8" stroke="#D97706" stroke-width="2.5"/>
+
+  <!-- Points -->
+  <circle cx="75.0" cy="192.0" r="5.5" fill="#1B365D"/>
+  <text x="75.0" y="212.0" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="10" font-weight="700" fill="#1B365D">p₀ = ro</text>
+  <line x1="75.0" y1="192.0" x2="190.4" y2="16.8" stroke="#0F766E" stroke-width="1.1"/>
+  <text x="154.2" y="97.6" font-family="Inter, Liberation Sans, sans-serif" font-size="9" font-weight="700" fill="#0F766E">d₀</text>
+  <circle cx="284.0" cy="173.0" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="284.0" y="190.0" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1B365D">p1</text>
+  <circle cx="321.1" cy="169.6" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="321.1" y="158.6" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1B365D">p2</text>
+  <circle cx="351.4" cy="166.8" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="351.4" y="183.8" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1B365D">p3</text>
+  <circle cx="389.3" cy="163.4" r="4.2" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2"/>
+  <text x="389.3" y="152.4" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" font-weight="700" fill="#1B365D">p4</text>
+  <circle cx="549.2" cy="148.8" r="5.5" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="539.2" y="134.8" text-anchor="end" font-family="Inter, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#E11D48">d &lt; ε (Acerto!)</text>
+
+  </g>
+
+  <!-- Explanation strip at bottom -->
+  <rect x="20" y="274" width="720" height="30" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="380" y="293" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">
+    Em cada passo <tspan font-weight="700" fill="#1B365D">i</tspan>, avaliamos <tspan font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" fill="#0F766E">dᵢ = map(pᵢ)</tspan> e avançamos <tspan font-family="JetBrainsMono NF, DejaVu Sans Mono, monospace" fill="#D97706">tᵢ₊₁ = tᵢ + dᵢ</tspan>. A esfera de raio <tspan font-weight="700" fill="#0F766E">dᵢ</tspan> é garantidamente livre de colisões.
+  </text>
+
+</svg>

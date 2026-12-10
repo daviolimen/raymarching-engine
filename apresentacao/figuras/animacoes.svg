@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B365D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="269" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="390" y="28" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="13" font-weight="700" fill="#1B365D">Quatro Modos de Animação Paramétrica (Calculados na CPU)</text>
+
+  <!-- Card 1: Órbita -->
+  <rect x="20" y="46" width="174" height="204" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="107" y="70" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#1B365D">1. Órbita</text>
+  <ellipse cx="107" cy="142" rx="54" ry="28" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <circle cx="107" cy="142" r="5" fill="#64748B"/>
+  <circle cx="152" cy="126" r="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+  <path d="M 140,115 A 54,28 0 0,0 112,114" fill="none" stroke="#1B365D" stroke-width="1.6" marker-end="url(#arr-navy)"/>
+  <text x="107" y="212" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">Movimento circular</text>
+  <text x="107" y="226" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">contínuo ao redor do centro</text>
+
+  <!-- Card 2: Oscilação -->
+  <rect x="208" y="46" width="174" height="204" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="295" y="70" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#0F766E">2. Oscilação</text>
+  <line x1="234" y1="142" x2="356" y2="142" stroke="#0F766E" stroke-width="2" stroke-dasharray="5,3" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+  <circle cx="258" cy="142" r="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2" opacity="0.6"/>
+  <circle cx="332" cy="142" r="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2" opacity="0.6"/>
+  <circle cx="295" cy="142" r="12" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="295" y="212" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">Vai e volta suave</text>
+  <text x="295" y="226" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">(como um pêndulo / mola)</text>
+
+  <!-- Card 3: Quique -->
+  <rect x="396" y="46" width="174" height="204" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="483" y="70" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#D97706">3. Quique</text>
+  <line x1="412" y1="188" x2="554" y2="188" stroke="#1B365D" stroke-width="1.8"/>
+  <polyline points="415.0,188.0 418.4,179.4 421.7,171.3 425.1,163.6 428.4,156.3 431.8,149.5 435.1,143.1 438.4,137.2 441.8,131.7 445.1,126.6 448.5,122.0 451.9,117.8 455.2,114.1 458.6,110.8 461.9,107.9 465.2,105.5 468.6,103.5 471.9,102.0 475.3,100.9 478.6,100.2 482.0,100.0 485.4,100.2 488.7,100.9 492.1,102.0 495.4,103.5 498.8,105.5 502.1,107.9 505.4,110.8 508.8,114.1 512.1,117.8 515.5,122.0 518.9,126.6 522.2,131.7 525.5,137.2 528.9,143.1 532.2,149.5 535.6,156.3 539.0,163.6 542.3,171.3 545.6,179.4 549.0,188.0" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="482" cy="100" r="11" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="483" y="212" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">Parábola de gravidade</text>
+  <text x="483" y="226" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">a cada ciclo (salto elástico)</text>
+
+  <!-- Card 4: Giro -->
+  <rect x="584" y="46" width="174" height="204" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="671" y="70" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#E11D48">4. Giro Contínuo</text>
+  <line x1="671" y1="92" x2="671" y2="192" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <rect x="651" y="122" width="40" height="40" rx="6" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" transform="rotate(24 671 142)"/>
+  <path d="M 642,108 A 32,12 0 1,1 700,108" fill="none" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arr-coral)"/>
+  <text x="671" y="212" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">Rotação sobre o próprio eixo</text>
+  <text x="671" y="226" text-anchor="middle" font-family="Inter, Liberation Sans, sans-serif" font-size="9.2" fill="#334155">(combinável com os demais)</text>
+
+</svg>
