@@ -17,9 +17,9 @@ uniform vec3  uLightColor;
 uniform float uAmbient;
 uniform float uSpecular;
 uniform float uShininess;
-uniform int   uShadows;
+uniform int   uShadowQuality;
 uniform float uShadowK;
-uniform int   uAO;
+uniform int   uAOQuality;
 uniform float uFogDensity;
 uniform int   uGamma;
 uniform int   uDebugView;
@@ -205,7 +205,9 @@ vec3 toDisplay(vec3 c) { return uGamma != 0 ? pow(c, vec3(1.0 / GAMMA)) : c; }
 float softShadow(vec3 ro, vec3 rd, float tmin, float tmax, float k) {
     float t = tmin;
     float sha = 1.0;
+    int maxShadowSteps = uShadowQuality == 1 ? 16 : (uShadowQuality == 2 ? 32 : 64);
     for (int i = 0; i < 64; i++) {
+        if (i >= maxShadowSteps) break;
         if (t > tmax) break;
         float h = mapObjects(ro + t * rd);
         sha = min(sha, k * h / t);
@@ -218,8 +220,11 @@ float softShadow(vec3 ro, vec3 rd, float tmin, float tmax, float k) {
 float calcAO(vec3 p, vec3 n) {
     float occ = 0.0;
     float weight = 1.0;
+    int sampleCount = uAOQuality == 1 ? 2 : (uAOQuality == 2 ? 3 : 5);
+    int sampleStride = 4 / (sampleCount - 1);
     for (int i = 0; i < 5; i++) {
-        float h = 0.01 + 0.12 * float(i) / 4.0;
+        if (i >= sampleCount) break;
+        float h = 0.01 + 0.12 * float(i * sampleStride) / 4.0;
         occ += (h - map(p + h * n)) * weight;
         weight *= 0.95;
     }
@@ -268,8 +273,8 @@ void main() {
         vec3 p = ro + t * rd;
         n = calcNormal(p);
         vec3 albedo = toLinear(sceneColor(p));
-        if (uShadows != 0) sha = softShadow(p, uLightDir, 0.02, 20.0, uShadowK);
-        if (uAO != 0) occ = calcAO(p, n);
+        if (uShadowQuality != 0) sha = softShadow(p, uLightDir, 0.02, 20.0, uShadowK);
+        if (uAOQuality != 0) occ = calcAO(p, n);
         col = shade(n, rd, albedo, sha, occ);
         col = mix(col, sky, 1.0 - exp(-uFogDensity * t));
     }
