@@ -12,7 +12,7 @@
     (nome: "Jake Werner", nusp: "NUSP: 18404470"),
     (nome: "Michael Senna Chiarelli", nusp: "NUSP: 17915551"),
     (nome: "Eduardo Rodrigues Leal", nusp: "NUSP: 12554971"),
-    (nome: "Davi de Oliveira", nusp: "NUSP: 00000000"),
+    (nome: "Davi de Oliveira", nusp: "NUSP: 17023866"),
   ),
   professor: "[Nome do(a) Docente]",
   local: "São Paulo",
