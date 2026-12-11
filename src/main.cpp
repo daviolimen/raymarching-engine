@@ -46,9 +46,9 @@ struct RenderSettings {
     float ambient = 0.04f;  // em espaço linear: 0.04 já aparece como ~0.23 na tela com gama
     float specular = 0.5f;    // intensidade do brilho especular (0 = superfície fosca)
     float shininess = 32.0f;  // expoente de Blinn-Phong: maior = brilho menor e mais concentrado
-    bool shadows = true;
+    int shadowQuality = 3;    // 0 = Off, 1 = Low, 2 = Medium, 3 = High
     float shadowK = 8.0f;     // nitidez da penumbra: maior = sombra mais dura
-    bool ao = true;           // oclusão ambiente
+    int aoQuality = 3;        // 0 = Off, 1 = Low, 2 = Medium, 3 = High
     float fogDensity = 0.005f; // 0 = sem névoa
     bool gamma = true;        // iluminação em espaço linear + codificação de gama na saída
     int debugView = 0; // 0 = iluminado, 1 = normais, 2 = heatmap de passos, 3 = sombra, 4 = AO
@@ -74,7 +74,7 @@ static void onScroll(GLFWwindow* /*window*/, double /*dx*/, double dy) {
     gCamera.distance = std::clamp(gCamera.distance * std::pow(0.9f, (float)dy), 1.5f, 50.0f);
 }
 
-static void drawGui(int internalWidth, int internalHeight) {
+static void drawGui(int internalWidth, int internalHeight, double gpuRaymarchMs) {
     RenderSettings& s = gSettings;
     ImGuiIO& io = ImGui::GetIO();
 
@@ -82,6 +82,8 @@ static void drawGui(int internalWidth, int internalHeight) {
     ImGui::Begin("Raymarcher", nullptr, ImGuiWindowFlags_AlwaysAutoResize);
     ImGui::PushItemWidth(ImGui::GetFontSize() * 11); // largura fixa dos controles: janela compacta
     ImGui::Text("%.1f FPS (%.2f ms/quadro)", io.Framerate, 1000.0f / io.Framerate);
+    if (gpuRaymarchMs >= 0.0) ImGui::Text("GPU Raymarch: %.2f ms", gpuRaymarchMs);
+    else ImGui::TextUnformatted("GPU Raymarch: aguardando...");
     ImGui::Text("Resolução interna: %d x %d", internalWidth, internalHeight);
     if (ImGui::Checkbox("VSync (limita o FPS ao monitor)", &s.vsync)) glfwSwapInterval(s.vsync ? 1 : 0);
     ImGui::SliderFloat("Escala de resolução", &s.resolutionScale, 0.25f, 1.0f, "%.2f");
@@ -102,10 +104,10 @@ static void drawGui(int internalWidth, int internalHeight) {
     ImGui::SliderFloat("Ambiente", &s.ambient, 0.0f, 1.0f);
     ImGui::SliderFloat("Especular", &s.specular, 0.0f, 1.0f);
     ImGui::SliderFloat("Expoente do brilho", &s.shininess, 1.0f, 512.0f, "%.0f", ImGuiSliderFlags_Logarithmic);
-    ImGui::Checkbox("Sombras", &s.shadows);
+    ImGui::Combo("Sombras", &s.shadowQuality, "Off\0Low\0Medium\0High\0");
     ImGui::SameLine();
     ImGui::SliderFloat("Nitidez (k)", &s.shadowK, 1.0f, 128.0f, "%.1f", ImGuiSliderFlags_Logarithmic);
-    ImGui::Checkbox("Oclusão ambiente", &s.ao);
+    ImGui::Combo("Oclusão ambiente", &s.aoQuality, "Off\0Low\0Medium\0High\0");
     ImGui::Checkbox("Correção de gama", &s.gamma);
     ImGui::SliderFloat("Névoa", &s.fogDensity, 0.0f, 0.05f, "%.4f");
 
@@ -150,6 +152,13 @@ int main() {
     }
     std::printf("OpenGL %s | %s\n", glGetString(GL_VERSION), glGetString(GL_RENDERER));
 
+    // Queries em anel permitem ler quadros anteriores sem esperar pela GPU.
+    constexpr int queryCount = 4;
+    GLuint queries[queryCount];
+    glGenQueries(queryCount, queries);
+    int queryRead = 0, queryWrite = 0, pendingQueries = 0;
+    double gpuRaymarchMs = -1.0;
+
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGui::GetIO().IniFilename = nullptr; // não grava imgui.ini na pasta atual
@@ -179,6 +188,16 @@ int main() {
 
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
+        while (pendingQueries > 0) {
+            GLuint available = GL_FALSE;
+            glGetQueryObjectuiv(queries[queryRead], GL_QUERY_RESULT_AVAILABLE, &available);
+            if (!available) break;
+            GLuint64 elapsedNs;
+            glGetQueryObjectui64v(queries[queryRead], GL_QUERY_RESULT, &elapsedNs);
+            gpuRaymarchMs = static_cast<double>(elapsedNs) / 1000000.0;
+            queryRead = (queryRead + 1) % queryCount;
+            --pendingQueries;
+        }
         double now = glfwGetTime();
         if (!gSettings.animPaused) animTime += (float)(now - lastFrameTime) * gSettings.animSpeed;
         lastFrameTime = now;
@@ -204,7 +223,7 @@ int main() {
 
         // GUI antes da cena: o que for editado neste quadro já aparece neste quadro.
         if (gShowGui) {
-            drawGui(sceneWidth, sceneHeight);
+            drawGui(sceneWidth, sceneHeight, gpuRaymarchMs);
             drawSceneEditor(gObjects);
         }
 
@@ -266,16 +285,23 @@ int main() {
             glUniform1f(loc("uAmbient"), s.ambient);
             glUniform1f(loc("uSpecular"), s.specular);
             glUniform1f(loc("uShininess"), s.shininess);
-            glUniform1i(loc("uShadows"), s.shadows);
+            glUniform1i(loc("uShadowQuality"), s.shadowQuality);
             glUniform1f(loc("uShadowK"), s.shadowK);
-            glUniform1i(loc("uAO"), s.ao);
+            glUniform1i(loc("uAOQuality"), s.aoQuality);
             glUniform1f(loc("uFogDensity"), s.fogDensity);
             glUniform1i(loc("uGamma"), s.gamma);
             glUniform1i(loc("uDebugView"), s.debugView);
             uploadScene(program, gObjects, animTime);
 
             glBindVertexArray(vao);
+            const bool measureDraw = pendingQueries < queryCount;
+            if (measureDraw) glBeginQuery(GL_TIME_ELAPSED, queries[queryWrite]);
             glDrawArrays(GL_TRIANGLES, 0, 3);
+            if (measureDraw) {
+                glEndQuery(GL_TIME_ELAPSED);
+                queryWrite = (queryWrite + 1) % queryCount;
+                ++pendingQueries;
+            }
         }
 
         // 2) Copia ampliando para a janela (framebuffer 0). GL_LINEAR suaviza os pixels ampliados.
@@ -295,6 +321,7 @@ int main() {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
+    glDeleteQueries(queryCount, queries);
     glDeleteProgram(program);
     glDeleteRenderbuffers(1, &sceneColor);
     glDeleteFramebuffers(1, &sceneFbo);
