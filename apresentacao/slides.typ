@@ -16,8 +16,8 @@
 // CONFIGURAÇÃO DO GRUPO (edite os 4 nomes uma única vez aqui!)
 // =============================================================================
 #let p1 = "Jake Werner"
-#let p2 = "[Integrante 2]"
-#let p3 = "[Integrante 3]"
+#let p2 = "Michael Senna Chiarelli"
+#let p3 = "Eduardo Rodrigues Leal"
 #let p4 = "Davi de Oliveira"
 
 #show: apresentacao.with(

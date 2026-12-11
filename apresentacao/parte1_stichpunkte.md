@@ -7,9 +7,9 @@
 - **[FREI]** *Nossa apresentação tem quatro partes:*
 - **[VOM SLIDE – 4 Kästchen unten]**
   - *Eu começo com a **ideia geral e arquitetura**;*
-  - *o(a) **[Name 2]** explica **SDFs e Sphere Tracing**;*
-  - *o(a) **[Name 3]** fala sobre **fusão suave e iluminação**;*
-  - *e o(a) **[Name 4]** fecha com **animação, velocidade e demo ao vivo**.*
+  - *o **Michael** explica **SDFs e Sphere Tracing**;*
+  - *o **Eduardo** fala sobre **fusão suave e iluminação**;*
+  - *e o **Davi** fecha com **animação, velocidade e demo ao vivo**.*
 
 ---
 
@@ -42,5 +42,5 @@
 - **[FREI]** *Aqui vemos como dividimos o trabalho na nossa engine:*
 - **[VOM SLIDE – CPU links]** *A **CPU** cuida da parte interativa: a **janela**, a **câmera** com o mouse, o **editor** e as **animações**.*
 - **[VOM SLIDE – GPU rechts]** *A **GPU** faz o cálculo pesado: ela roda o **raymarching em paralelo** para cada pixel da tela.*
-- **[FREI – Übergabe]** *Agora o(a) **[Name 2]** vai explicar como cada pixel lança o seu raio no mundo 3D.*
+- **[FREI – Übergabe]** *Agora o **Michael** vai explicar como cada pixel lança o seu raio no mundo 3D.*
 

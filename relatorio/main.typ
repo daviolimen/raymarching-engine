@@ -10,9 +10,9 @@
   disciplina: "PSI3572 — Computação Visual",
   autores: (
     (nome: "Jake Werner", nusp: "NUSP: 18404470"),
-    (nome: "[Nome do Integrante 2]", nusp: "NUSP: 00000000"),
-    (nome: "[Nome do Integrante 3]", nusp: "NUSP: 00000000"),
-    (nome: "[Nome do Integrante 4]", nusp: "NUSP: 00000000"),
+    (nome: "Michael Senna Chiarelli", nusp: "NUSP: 17915551"),
+    (nome: "Eduardo Rodrigues Leal", nusp: "NUSP: 12554971"),
+    (nome: "Davi de Oliveira", nusp: "NUSP: 00000000"),
   ),
   professor: "[Nome do(a) Docente]",
   local: "São Paulo",

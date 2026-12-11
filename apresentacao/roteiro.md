@@ -9,17 +9,17 @@
 **Slides 1, 2, 3 e 4** *(ver também `parte1_stichpunkte.md` para versão em tópicos curtos)*
 
 - **Slide 1 (Capa) — ~20s:**
-  - *"Olá a todos! Hoje vamos mostrar uma engine 3D em tempo real usando **raymarching**. Nossa apresentação tem quatro partes: eu começo com a ideia geral e arquitetura; o(a) [Integrante 2] explica SDFs e Sphere Tracing; o(a) [Integrante 3] fala sobre fusão suave e iluminação; e Davi fecha com animação, desempenho e uma demonstração ao vivo."*
+  - *"Olá a todos! Hoje vamos mostrar uma engine 3D em tempo real usando **raymarching**. Nossa apresentação tem quatro partes: eu começo com a ideia geral e arquitetura; o Michael explica SDFs e Sphere Tracing; o Eduardo fala sobre fusão suave e iluminação; e Davi fecha com animação, desempenho e uma demonstração ao vivo."*
 - **Slide 2 (Triângulos vs. Função de Distância) — ~40s:**
   - *"Normalmente, jogos e programas 3D representam objetos com malhas de triângulos — muitos dados de vértices e faces. Isso funciona muito bem, mas torna difícil fundir ou recortar formas dinamicamente. No nosso projeto, descrevemos cada objeto com uma única regra matemática de distância — para a esfera, é só 'distância até o centro menos o raio'. Assim temos matemática simples, formas muito fáceis de combinar e um algoritmo ideal para rodar em paralelo na GPU."*
 - **Slide 3 (Analogia do Raymarching) — ~40s:**
   - *"Para entender como desenhamos isso, imagine andar em uma sala escura com um sensor mágico que só responde uma pergunta: 'qual é a distância até o objeto mais próximo?'. Se ele diz '3 metros', podemos dar um passo seguro de 3 metros sem bater em nada. Repetimos até a distância ficar quase zero — pronto, encostamos na superfície! A GPU faz isso para todos os pixels ao mesmo tempo, dezenas de vezes por segundo."*
 - **Slide 4 (Por Dentro da Engine) — ~30s:**
-  - *"Na prática, dividimos o trabalho em dois: a CPU cuida da janela, do mouse, do editor e das animações; e a GPU roda o raymarching em paralelo para cada pixel da tela. Agora o(a) [Integrante 2] explica como cada pixel lança o seu raio."*
+  - *"Na prática, dividimos o trabalho em dois: a CPU cuida da janela, do mouse, do editor e das animações; e a GPU roda o raymarching em paralelo para cada pixel da tela. Agora o Michael explica como cada pixel lança o seu raio."*
 
 ---
 
-## Parte 2 — [Integrante 2]: SDFs e Sphere Tracing (~2,5 min)
+## Parte 2 — Michael: SDFs e Sphere Tracing (~2,5 min)
 **Slides 5, 6 e 7**
 
 - **Slide 5 (Da Tela para o Mundo 3D) — ~45s:**
@@ -27,15 +27,15 @@
 - **Slide 6 (O Mapa de Distâncias — SDF) — ~50s:**
   - *"Para guiar esse raio, usamos uma Função de Distância com Sinal (SDF). Para qualquer ponto do espaço, ela devolve um número: positivo significa fora do objeto; zero é exatamente a superfície; e negativo significa dentro dele. Na direita, vemos como até arredondar os cantos de uma caixa vira uma conta mínima."*
 - **Slide 7 (Passo a Passo: Sphere Tracing) — ~55s:**
-  - *"Aqui vemos o **sphere tracing** passo a passo. Em cada parada, o círculo tracejado é uma zona garantidamente vazia. No espaço aberto o raio dá saltos grandes; perto da superfície os passos diminuem até encostar sem nunca atravessar o objeto. Se vai longe demais sem tocar nada, pintamos o céu. Passo agora para o(a) [Integrante 3]."*
+  - *"Aqui vemos o **sphere tracing** passo a passo. Em cada parada, o círculo tracejado é uma zona garantidamente vazia. No espaço aberto o raio dá saltos grandes; perto da superfície os passos diminuem até encostar sem nunca atravessar o objeto. Se vai longe demais sem tocar nada, pintamos o céu. Passo agora para o Eduardo."*
 
 ---
 
-## Parte 3 — [Integrante 3]: Esculpindo, Fundindo e Iluminando (~2,5 min)
+## Parte 3 — Eduardo: Esculpindo, Fundindo e Iluminando (~2,5 min)
 **Slides 8, 9 e 10**
 
 - **Slide 8 (Formas Simples + CSG) — ~45s:**
-  - *"Valeu, [Integrante 2]! Implementamos 8 formas básicas — esfera, caixa, caixa arredondada, toro, cápsula, cilindro, cone e octaedro. Com SDFs, combinamos tudo como massinha: juntar é apenas `min`, furar é inverter o sinal e interseção é `max` — tudo editável ao vivo."*
+  - *"Valeu, Michael! Implementamos 8 formas básicas — esfera, caixa, caixa arredondada, toro, cápsula, cilindro, cone e octaedro. Com SDFs, combinamos tudo como massinha: juntar é apenas `min`, furar é inverter o sinal e interseção é `max` — tudo editável ao vivo."*
 - **Slide 9 (Fusão Orgânica: Smooth Minimum) — ~50s:**
   - *"O efeito mais marcante aparece quando suavizamos a união. Em cima, duas esferas se encontram com uma quina rígida. Com o **smooth minimum** e um único parâmetro `k`, surge uma ponte orgânica como gotas de líquido — e misturamos as cores suavemente nessa transição."*
 - **Slide 10 (Luz, Sombras Suaves e Profundidade) — ~55s:**
@@ -47,7 +47,7 @@
 **Slides 11, 12, 13 → demonstração ao vivo → Slide 14**
 
 - **Slide 11 (Animações) — ~35s:**
-  - *"Obrigado, [Integrante 3]! Para dar vida à cena, cada objeto tem uma posição base e um movimento calculado na CPU a cada quadro: órbita circular, oscilação de vai e vem, quique em parábola, como se houvesse gravidade, e giro contínuo. O shader não sabe que existe animação: ele só recebe posições novas a cada quadro."*
+  - *"Obrigado, Eduardo! Para dar vida à cena, cada objeto tem uma posição base e um movimento calculado na CPU a cada quadro: órbita circular, oscilação de vai e vem, quique em parábola, como se houvesse gravidade, e giro contínuo. O shader não sabe que existe animação: ele só recebe posições novas a cada quadro."*
   - *"O mais legal é a interação com o smooth min: quando duas formas animadas chegam perto o suficiente, a ponte líquida aparece sozinha, e some quando elas se afastam. Nenhuma linha de código trata esse 'encontro' especificamente."*
 - **Slide 12 (Desempenho — 2,1× Mais Rápido) — ~40s:**
   - *"No começo, a Galeria completa rodava a 27,6 FPS. A ideia da otimização é simples: envolvemos cada objeto numa esfera invisível, cuja distância custa uma conta só. Se o ponto está longe dessa esfera, o objeto não pode ser o mais próximo, e pulamos a SDF dele. Resultado: 58,3 FPS, 2,1× mais rápido e a imagem idêntica. Além disso, dá para reduzir a resolução interna ao vivo e chegar perto de 100 FPS."*
