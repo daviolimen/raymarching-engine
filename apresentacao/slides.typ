@@ -4,7 +4,6 @@
   slide,
   card-destaque,
   card-simples,
-  slide-screenshot-placeholder,
   cor-primaria,
   cor-destaque,
   cor-alerta,
@@ -19,7 +18,7 @@
 #let p1 = "Jake Werner"
 #let p2 = "[Integrante 2]"
 #let p3 = "[Integrante 3]"
-#let p4 = "[Integrante 4]"
+#let p4 = "Davi de Oliveira"
 
 #show: apresentacao.with(
   titulo: "Engine de Raymarching em Tempo Real",
@@ -271,7 +270,7 @@
 ]
 
 // =============================================================================
-// PARTE 4 — MOVIMENTO, DESEMPENHO E DEMO (Integrante 4 · Slides 11–15 · ~3 min)
+// PARTE 4 — MOVIMENTO, DESEMPENHO E DEMO (Integrante 4 · Slides 11–13 + demo ao vivo · ~3,5 min)
 // =============================================================================
 #slide(
   titulo: "Dando Vida à Cena: Animações",
@@ -312,77 +311,36 @@
   )
 ]
 
-#slide(
-  titulo: "Demonstração ao Vivo",
-  subtitulo: "Explorando a engine em tempo real (./build/raymarcher)",
-  parte: "4",
-  apresentador: p4,
-)[
-  #v(6pt)
-  #grid(
-    columns: (1.25fr, 1fr),
-    gutter: 18pt,
-    [
-      #card-simples(titulo: "Roteiro da Demonstração (~1,5 min)", cor: rgb("#2563EB"))[
-        #v(4pt)
-        1. *Preset Galeria:* 8 formas, sombras suaves e AO.
-        2. *Preset Fusão:* ajustar `k` ao vivo (união e recorte).
-        3. *Preset Dança:* pontes líquidas em movimento.
-        4. *Depuração:* alternar para *Normais* e *Heatmap*.
-      ]
-    ],
-    [
-      #card-destaque(titulo: "Atalhos", cor: cor-destaque)[
-        - *Mouse:* girar câmera & zoom
-        - *Espaço:* pausar / retomar
-        - *H:* esconder / mostrar GUI
-        - *R:* recarregar _shaders_ ao vivo
-      ]
-      #v(10pt)
-      #align(center)[
-        #box(fill: rgb("#EFF6FF"), stroke: 1pt + rgb("#93C5FD"), radius: 6pt, inset: 10pt, width: 100%)[
-          #text(size: 10pt, weight: "semibold", fill: cor-primaria)[
-            Próximo slide: capturas de backup.
-          ]
-        ]
-      ]
-    ],
-  )
+#let captura(arquivo, legenda) = [
+  #box(clip: true, radius: 6pt, stroke: 0.8pt + rgb("#CBD5E1"))[
+    #image("figuras/" + arquivo, width: 100%)
+  ]
+  #v(-4pt)
+  #align(center)[#text(size: 9pt, weight: "semibold", fill: cor-texto)[#legenda]]
 ]
 
 #slide(
-  titulo: "Resultados Visuais da Engine",
-  subtitulo: "Capturas de tela (backup da demonstração ao vivo)",
+  titulo: "O que a Engine Consegue Fazer",
+  subtitulo: "Capturas reais da engine — a seguir, demonstração ao vivo",
   parte: "4",
   apresentador: p4,
 )[
-  #v(4pt)
+  #v(2pt)
   #grid(
     columns: (1fr, 1fr, 1fr),
-    gutter: 14pt,
-    slide-screenshot-placeholder(
-      titulo: "Preset Galeria",
-      descricao: "8 primitivas, sombras suaves e AO.",
-      dica: "#image(\"figuras/galeria.png\")",
-      altura: 8.6cm,
-    ),
-    slide-screenshot-placeholder(
-      titulo: "Presets Fusão & Dança",
-      descricao: "Fusão suave (smin) e animações.",
-      dica: "#image(\"figuras/fusao.png\")",
-      altura: 8.6cm,
-    ),
-    slide-screenshot-placeholder(
-      titulo: "Debug: Heatmap & Normais",
-      descricao: "Custo por pixel e normais.",
-      dica: "#image(\"figuras/heatmap.png\")",
-      altura: 8.6cm,
-    ),
+    column-gutter: 12pt,
+    row-gutter: 6pt,
+    captura("cap_galeria.png", "8 primitivas · sombras suaves · AO"),
+    captura("cap_fusao.png", "União suave + recorte (smin / smax)"),
+    captura("cap_danca.png", "Pontes líquidas em movimento"),
+    captura("cap_sombras.png", "Sol baixo: penumbra pela folga h/t"),
+    captura("cap_normais.png", "Depuração: normais (∇f)"),
+    captura("cap_heatmap.png", "Depuração: heatmap de passos"),
   )
 ]
 
 // =============================================================================
-// SLIDE 15 — CONCLUSÃO E PERGUNTAS
+// SLIDE 14 — CONCLUSÃO E PERGUNTAS
 // =============================================================================
 #slide(
   titulo: "Conclusão",
