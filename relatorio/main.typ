@@ -342,57 +342,7 @@ Como o _sphere tracing_ avalia `map(p)` dezenas de vezes por pixel (câmera, nor
 Para facilitar a validação matemática e didática do algoritmo, a interface gráfica oferece quatro modos de visualização direta (`uDebugView`): *Normais* (mapeando $(n_x, n_y, n_z)$ para cores RGB), *Heatmap de Passos* (mostrando de azul a vermelho quantas iterações cada pixel gastou), *Fator de Sombra* e *Oclusão Ambiente* isolada.
 
 // =============================================================================
-// 9. RESULTADOS E DEMONSTRAÇÃO VISUAL
-// =============================================================================
-= Resultados e Demonstração Visual
-
-Esta seção destina-se à apresentação das capturas de tela obtidas diretamente na execução da engine (`./build/raymarcher`). Os espaços abaixo estão prontos para serem substituídos pelas imagens finais do grupo.
-
-#figure(
-  screenshot-placeholder(
-    titulo: "Preset 1 — Galeria de Primitivas",
-    descricao: "Insira aqui a captura de tela exibindo as 8 primitivas geométricas com iluminação completa, sombras suaves e oclusão ambiente.",
-    dica: "Substituir por: #image(\"figuras/preset_galeria.png\", width: 92%)",
-    altura: 5.4cm,
-  ),
-  caption: [Renderização em tempo real do _preset_ Galeria, evidenciando todas as primitivas suportadas, sombras suaves e contato com o plano do chão.],
-)
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 12pt,
-  figure(
-    screenshot-placeholder(
-      titulo: "Preset 2 — Fusão (Smooth CSG)",
-      descricao: "Mostre a união suave (smin), mistura de cores e subtração arredondada.",
-      dica: "#image(\"figuras/preset_fusao.png\")",
-      altura: 4.8cm,
-    ),
-    caption: [Fusão suave e recorte CSG no _preset_ Fusão.],
-  ),
-  figure(
-    screenshot-placeholder(
-      titulo: "Preset 3 — Dança (Animação)",
-      descricao: "Capture objetos se aproximando e formando pontes líquidas em movimento.",
-      dica: "#image(\"figuras/preset_danca.png\")",
-      altura: 4.8cm,
-    ),
-    caption: [Fusão dinâmica durante a animação no _preset_ Dança.],
-  ),
-)
-
-#figure(
-  screenshot-placeholder(
-    titulo: "Modos de Depuração (Normais · Heatmap de Passos · Sombra · AO)",
-    descricao: "Monte um mosaico ou insira uma captura mostrando o Heatmap de Passos (evidenciando raios rasantes nas bordas) e o mapa de normais.",
-    dica: "Substituir por: #image(\"figuras/debug_views.png\", width: 95%)",
-    altura: 4.8cm,
-  ),
-  caption: [Visualizações de depuração da engine, permitindo inspecionar o campo de normais e o custo computacional por pixel.],
-)
-
-// =============================================================================
-// 10. CONCLUSÃO
+// 9. CONCLUSÃO
 // =============================================================================
 = Conclusão
 
