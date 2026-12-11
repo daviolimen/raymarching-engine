@@ -1,16 +1,9 @@
 # Parte 1 (Jake Werner) — Stichpunkte & Ablese-Guide (~2:00–2:20 Min.)
 
-> **Legende:**
-> - **[VOM SLIDE]** = steht kurz als Stichwort auf der Folie (einfach draufzeigen / ablesen)
-> - **[FREI]** = einfacher, flüssiger Satz aus dem Kopf (kein schweres Portugiesisch)
-
----
-
 ## Folie 1 (Capa) — Begrüßung & 4 Teile (~20–25 Sek.)
 *(Alle 4 Teile stehen schon als Kästchen unten auf dem Deckblatt — du brauchst keine extra Roteiro-Folie!)*
 
 - **[FREI]** *Olá a todos! Hoje vamos mostrar uma engine 3D em tempo real usando **raymarching**.*
-  *(Hallo zusammen! Heute zeigen wir eine 3D-Echtzeit-Engine mit Raymarching.)*
 - **[FREI]** *Nossa apresentação tem quatro partes:*
 - **[VOM SLIDE – 4 Kästchen unten]**
   - *Eu começo com a **ideia geral e arquitetura**;*
@@ -24,9 +17,7 @@
 *(Zeig links → rechts → auf die 3 kurzen Kästchen unten)*
 
 - **[FREI – Links]** *Normalmente, jogos e programas 3D representam objetos usando **malhas de triângulos** — com muitos dados de vértices e faces.*
-  *(Normalerweise stellen 3D-Spiele/Programme Objekte mit Dreiecksnetzen dar — mit vielen Vertex- und Flächendaten.)*
 - **[VOM SLIDE – Links unten]** *Isso funciona muito bem, mas fica **difícil fundir ou cortar** formas dinamicamente.*
-  *(Das funktioniert sehr gut, aber es ist schwer, Formen dynamisch zu verschmelzen oder zu schneiden.)*
 - **[FREI – Rechts]** *No nosso projeto, usamos **funções de distância**.*
 - **[VOM SLIDE – Rechts]** *Em vez de guardar triângulos, cada objeto é só **uma regra matemática** — por exemplo, para a esfera: **distância até o centro menos o raio**.*
 - **[VOM SLIDE – 3 Kästchen unten]** *A grande vantagem é tripla: **matemática simples**, muito **fácil de combinar** formas, e ideal para rodar **em paralelo na GPU**, um raio para cada pixel.*
@@ -50,14 +41,6 @@
 
 - **[FREI]** *Aqui vemos como dividimos o trabalho na nossa engine:*
 - **[VOM SLIDE – CPU links]** *A **CPU** cuida da parte interativa: a **janela**, a **câmera** com o mouse, o **editor** e as **animações**.*
-- **[VOM SLIDE – GPU rechts]** *A **GPU** faz o cálculo pesado: ela desenha apenas **1 triângulo** na tela inteira e roda o **raymarching em paralelo** para cada pixel.*
+- **[VOM SLIDE – GPU rechts]** *A **GPU** faz o cálculo pesado: ela roda o **raymarching em paralelo** para cada pixel da tela.*
 - **[FREI – Übergabe]** *Agora o(a) **[Name 2]** vai explicar como cada pixel lança o seu raio no mundo 3D.*
 
----
-
-## Zeit-Check
-- Folie 1: ~20–25s
-- Folie 2: ~40s
-- Folie 3: ~40s
-- Folie 4: ~25–30s
-- **Gesamt:** ca. **2 Min. 05–15 Sek.** — entspannt unter 3 Minuten, ohne Zeitdruck!

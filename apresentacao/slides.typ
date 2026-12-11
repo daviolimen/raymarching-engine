@@ -127,7 +127,7 @@
       Janela · câmera (mouse) · editor da cena · animações
     ],
     card-simples(titulo: "GPU · OpenGL + GLSL", cor: cor-destaque)[
-      *1 triângulo* na tela · _raymarching_ em paralelo por pixel
+      _Raymarching_ em paralelo para cada pixel da tela
     ],
   )
 ]

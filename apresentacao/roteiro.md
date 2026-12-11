@@ -15,7 +15,7 @@
 - **Slide 3 (Analogia do Raymarching) — ~40s:**
   - *"Para entender como desenhamos isso, imagine andar em uma sala escura com um sensor mágico que só responde uma pergunta: 'qual é a distância até o objeto mais próximo?'. Se ele diz '3 metros', podemos dar um passo seguro de 3 metros sem bater em nada. Repetimos até a distância ficar quase zero — pronto, encostamos na superfície! A GPU faz isso para todos os pixels ao mesmo tempo, dezenas de vezes por segundo."*
 - **Slide 4 (Por Dentro da Engine) — ~30s:**
-  - *"Na prática, dividimos o trabalho em dois: a CPU cuida da janela, do mouse, do editor e das animações; e a GPU desenha apenas 1 triângulo na tela inteira para rodar o raymarching em paralelo em cada pixel. Agora o(a) [Integrante 2] explica como cada pixel lança o seu raio."*
+  - *"Na prática, dividimos o trabalho em dois: a CPU cuida da janela, do mouse, do editor e das animações; e a GPU roda o raymarching em paralelo para cada pixel da tela. Agora o(a) [Integrante 2] explica como cada pixel lança o seu raio."*
 
 ---
 
