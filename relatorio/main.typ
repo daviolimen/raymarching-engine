@@ -14,7 +14,7 @@
     (nome: "Eduardo Rodrigues Leal", nusp: "NUSP: 12554971"),
     (nome: "Davi de Oliveira", nusp: "NUSP: 17023866"),
   ),
-  professor: "[Nome do(a) Docente]",
+  professor: "Marcio Lobo Netto",
   local: "São Paulo",
   data: "2026",
   resumo: [
